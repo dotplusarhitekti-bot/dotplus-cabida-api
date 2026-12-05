@@ -1,0 +1,5 @@
+{
+  "name": "dotplus-cabida-api",
+  "private": true,
+  "engines": { "node": ">=18" }
+}
