@@ -56,11 +56,15 @@ export type LoteGeo = {
 
 const EPS = 1e-9;
 
+// Las coordenadas SIRES son grandes (x ~ 500 000, y ~ 9 980 000): se trabaja relativo al primer
+// vértice para no perder precisión en los productos cruzados (sin esto el centroide se corre metros).
 export function areaFirmada(r: Anillo): number {
+  if (!r.length) return 0;
+  const [ox, oy] = r[0];
   let s = 0;
   for (let i = 0, n = r.length; i < n; i++) {
-    const [x1, y1] = r[i];
-    const [x2, y2] = r[(i + 1) % n];
+    const x1 = r[i][0] - ox, y1 = r[i][1] - oy;
+    const x2 = r[(i + 1) % n][0] - ox, y2 = r[(i + 1) % n][1] - oy;
     s += x1 * y2 - x2 * y1;
   }
   return s / 2;
@@ -76,16 +80,17 @@ export function centroide(r: Anillo): Pt {
     const n = r.length || 1;
     return [r.reduce((s, p) => s + p[0], 0) / n, r.reduce((s, p) => s + p[1], 0) / n];
   }
+  const [ox, oy] = r[0];
   let cx = 0;
   let cy = 0;
   for (let i = 0, n = r.length; i < n; i++) {
-    const [x1, y1] = r[i];
-    const [x2, y2] = r[(i + 1) % n];
+    const x1 = r[i][0] - ox, y1 = r[i][1] - oy;
+    const x2 = r[(i + 1) % n][0] - ox, y2 = r[(i + 1) % n][1] - oy;
     const c = x1 * y2 - x2 * y1;
     cx += (x1 + x2) * c;
     cy += (y1 + y2) * c;
   }
-  return [cx / (6 * a), cy / (6 * a)];
+  return [ox + cx / (6 * a), oy + cy / (6 * a)];
 }
 
 export function dentro([x, y]: Pt, r: Anillo): boolean {
