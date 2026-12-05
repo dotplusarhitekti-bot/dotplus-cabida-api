@@ -1,5 +1,26 @@
 {
-  "name": "dotplus-cabida-api",
+  "name": "dotplus-cabida",
   "private": true,
-  "engines": { "node": ">=18" }
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "jspdf": "3.0.4",
+    "pdfjs-dist": "3.11.174",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "0.169.0",
+    "@vercel/node": "^5.8.4",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.2"
+  }
 }

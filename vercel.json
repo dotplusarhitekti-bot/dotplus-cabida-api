@@ -1,3 +1,29 @@
 {
-  "functions": { "api/geoquito.js": { "maxDuration": 15 } }
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "functions": {
+    "api/cabida.ts": { "maxDuration": 20 },
+    "api/afectaciones.ts": { "maxDuration": 25 },
+    "api/geoquito.ts": { "maxDuration": 15 }
+  },
+  "headers": [
+    {
+      "source": "/(app|fonts)/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=3600" }
+      ]
+    },
+    {
+      "source": "/app/chunks/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/pdf.worker.min.js",
+      "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
+    }
+  ]
 }
