@@ -261,6 +261,8 @@
 .cab-app .cab-tabla th:first-child, .cab-app .cab-tabla td:first-child { text-align: left; }
 .cab-app .cab-tabla td:nth-child(2) { color: var(--mk-fg-muted); font-size: 13px; }
 .cab-app .cab-tabla th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mk-fg-muted); font-weight: 700; }
+/* El sitio pinta los encabezados de tabla: aquí van limpios. */
+.cab-app .cab-tabla thead, .cab-app .cab-tabla thead tr, .cab-app .cab-tabla th { background: transparent !important; color: var(--mk-fg-muted) !important; }
 .cab-app .cab-tabla tr.tot td { font-weight: 700; border-top: 2px solid var(--provalia-teal); color: var(--mk-fg); }
 .cab-app .cab-tabla tr.max td { background: var(--gold-05); }
 
